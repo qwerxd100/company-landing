@@ -25,22 +25,8 @@
   .bar { position: relative; display: flex; align-items: center; justify-content: space-between;
          background: #fff; border-radius: var(--radius); padding: 14px 18px 14px 30px; box-shadow: var(--shadow); }
   .logo { font-weight: 800; font-size: 25px; letter-spacing: 6px; }
-  .mail { margin: 0 20px 0 auto; font-weight: 500; font-size: 15px; color: var(--muted); }
+  .mail { margin-left: auto; font-weight: 500; font-size: 15px; color: var(--muted); }
   .mail:hover { color: var(--ink); text-decoration: underline; }
-  .burger { width: 42px; height: 42px; border: 0; border-radius: 6px; background: var(--ink); cursor: pointer;
-            display: grid; place-content: center; gap: 5px; transition: background .2s; }
-  .burger span { width: 20px; height: 2px; background: #fff; transition: transform .3s, opacity .3s; }
-  .burger[aria-expanded="true"] { background: var(--warm); }
-  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .menu { position: absolute; top: calc(100% + 10px); right: 0; width: min(320px, 100%); background: #fff;
-          border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; list-style: none;
-          opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .25s, transform .25s; }
-  .menu.open { opacity: 1; transform: none; pointer-events: auto; }
-  .menu a { display: block; padding: 14px 26px; font-weight: 500; border-bottom: 1px solid var(--line); transition: background .2s, color .2s, padding .2s; }
-  .menu li:last-child a { border: 0; }
-  .menu a:hover { background: var(--ink); color: #fff; padding-left: 34px; }
 
   /* ---------- Hero ---------- */
   .hero { position: relative; min-height: 100vh; display: flex; align-items: center; color: #fff;
@@ -147,6 +133,9 @@
   .foot a, .foot p { display: block; opacity: .9; font-size: 15px; margin-bottom: 2px; }
   .foot h5 { margin-bottom: 6px; }
   .foot a:hover { opacity: 1; text-decoration: underline; }
+  .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.3); }
+  .foot-nav a { font-weight: 600; font-size: 16px; }
+  .foot-nav a:hover { text-decoration: underline; }
   .copy { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.3); font-size: 14px; opacity: .85; }
 
   .to-top { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 0;
@@ -173,9 +162,7 @@
     header { top: 10px; }
     .bar { padding: 10px 10px 10px 20px; }
     .logo { font-size: 20px; letter-spacing: 4px; }
-    .mail { font-size: 13px; margin-right: 12px; }
-    .menu { width: 100%; }
-    .menu a { padding: 16px 24px; font-size: 17px; }
+    .mail { font-size: 13px; }
     .hero h1 { font-size: 42px; }
     .hero p { font-size: 16px; }
     .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
@@ -207,12 +194,6 @@
     <div class="bar">
       <a href="#" class="logo">LOGO</a>
       <a href="mailto:email@example.com" class="mail">email@example.com</a>
-      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-      <ul class="menu" id="menu">
-        <li><a href="#about">Про нас</a></li>
-        <li><a href="#products">Продукція</a></li>
-        <li><a href="#contacts">Контакти</a></li>
-      </ul>
     </div>
   </div>
 </header>
@@ -326,6 +307,9 @@
       <div><h5>Продукція</h5><a href="#products">Напрям 1</a><a href="#products">Напрям 2</a><a href="#products">Напрям 3</a></div>
       <div><h5>Контакти</h5><a href="tel:+380000000000">+38 (000) 000-00-00</a><p>[Графік роботи]</p></div>
     </div>
+    <nav class="foot-nav" aria-label="Сторінки">
+      <a href="#">Головна</a><a href="#about">Про нас</a><a href="#products">Продукція</a><a href="#contacts">Контакти</a>
+    </nav>
     <div class="copy">© 2026 Назва компанії. Усі права захищені.</div>
   </div>
 </footer>
@@ -334,12 +318,6 @@
 <button class="to-top" id="toTop" aria-label="Нагору">↑</button>
 
 <script>
-  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-  const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
-  burger.onclick = () => setMenu(!menu.classList.contains('open'));
-  menu.onclick = e => e.target.tagName === 'A' && setMenu(false);
-  document.addEventListener('click', e => !e.target.closest('.bar') && setMenu(false));
-
   const toTop = document.getElementById('toTop');
   addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 600), { passive: true });
   toTop.onclick = () => scrollTo({ top: 0 });

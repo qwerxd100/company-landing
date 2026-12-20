@@ -59,11 +59,6 @@
   .btn-ghost:hover { background: #fff; color: var(--ink); }
   .btn-dark { background: var(--ink); color: #fff; }
   .btn-dark:hover { background: var(--warm); }
-  .scroll-hint { position: absolute; bottom: 34px; left: 50%; width: 26px; height: 42px; margin-left: -13px;
-                 border: 2px solid rgba(255,255,255,.75); border-radius: 14px; }
-  .scroll-hint::after { content: ""; position: absolute; top: 8px; left: 50%; width: 4px; height: 8px; margin-left: -2px;
-                 background: #fff; border-radius: 2px; animation: wheel 1.8s infinite; }
-  @keyframes wheel { to { transform: translateY(14px); opacity: 0; } }
 
   /* ---------- Секції ---------- */
   section { padding: 120px 0; }
@@ -81,11 +76,6 @@
   .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
   .photo:hover img { transform: scale(1.05); }
 
-  .history { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
-  .history .card { position: relative; z-index: 2; }
-  .h1 { grid-column: 1 / 7; grid-row: 1; }
-  .p1 { grid-column: 6 / 13; grid-row: 1; height: 400px; }
-  .about { padding: 110px 0 50px; }
   .partners-row { margin-top: 44px; }
   .partners-row .logos { margin-top: 14px; }
   .logos span { padding: 24px 10px; }
@@ -195,10 +185,6 @@
             background: var(--warm); color: #fff; box-shadow: var(--shadow); }
     .to-top { right: 16px; bottom: 16px; }
     footer { padding-bottom: 90px; }
-    .history { display: flex; flex-direction: column; gap: 0; }
-    .h1 { margin: 0; width: 92%; }
-    .p1 { width: 100%; height: 260px; margin: -40px 0 0; }
-    .about { padding: 90px 0 60px; }
     .banner { height: 38vh; min-height: 260px; }
     .page .banner + .wrap .card { margin-top: -60px; }
     .prod-grid { grid-template-columns: 1fr; margin-top: -60px; }
@@ -241,19 +227,18 @@
       <a href="#contacts" class="btn btn-ghost">Зв'язатися</a>
     </div>
   </div>
-  <a href="#about" class="scroll-hint" aria-label="Гортати вниз"></a>
 </section>
+</div>
 
-<section id="about" class="about">
-  <div class="wrap history">
-    <div class="card h1 reveal">
-      <span class="eyebrow">Про компанію</span>
+<section class="page about" id="about">
+  <div class="banner" style="background-image:url('https://images.unsplash.com/photo-1567789884554-0b844b597180?w=2000&q=75')"><h1>Про нас</h1></div>
+  <div class="wrap">
+    <div class="card">
       <h2>Наша історія</h2>
       <p>[Рік заснування і як компанія розвивалась.]</p>
       <p>[Чим компанія відрізняється: досвід, принципи, підхід до роботи.]</p>
       <p>[Звернення до партнерів і клієнтів: чому варто працювати саме з вами.]</p>
     </div>
-    <div class="photo p1 reveal"><img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?w=1200&q=75" alt="Фото компанії" loading="lazy"></div>
   </div>
   <div class="wrap stats">
     <div class="stat reveal"><b data-count="10">0</b><span>[показник 1]</span></div>
@@ -266,7 +251,6 @@
     <div class="logos"><span>LOGO</span><span>LOGO</span><span>LOGO</span><span>LOGO</span><span>LOGO</span></div>
   </div>
 </section>
-</div>
 
 <section class="page" id="products">
   <div class="banner" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=2000&q=75')"><h1>Продукція</h1></div>

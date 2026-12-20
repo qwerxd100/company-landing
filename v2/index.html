@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Назва компанії</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+  /*
+    Design plan
+    Subject: B2B supply of polymer raw materials, PE film and solvents. Audience: plant procurement.
+    Job: find the right product line fast and request a price.
+    Palette: film #F5F8FA, pellet #DCE5EB, drum blue #2C5A85, ink #17222E, ADR yellow #F3C437 (only CTA + focus).
+    Type: Archivo only. Expanded width (125) for display, normal width for text, condensed (75) for spec values.
+    Memorable thing: the hero product chooser, laid out like a datasheet. Everything else stays quiet.
+  */
+  :root {
+    --film: #F5F8FA; --pellet: #DCE5EB; --drum: #2C5A85; --ink: #17222E; --adr: #F3C437;
+    --muted: #55626F; --rule: #C9D4DC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Archivo", system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--film); }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--adr); outline-offset: 3px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  [id] { scroll-margin-top: 90px; }
+
+  .display { font-stretch: 125%; font-weight: 750; letter-spacing: -0.02em; line-height: 0.98; }
+  h2 { font-stretch: 112%; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 20px; }
+  .prose { max-width: 62ch; color: var(--muted); }
+  .prose + .prose { margin-top: 14px; }
+
+  .btn { display: inline-block; font: inherit; font-weight: 650; font-size: 16px; padding: 14px 26px; border-radius: 4px;
+         border: 2px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--drum); border-color: var(--drum); }
+  .btn-adr { background: var(--adr); border-color: var(--adr); color: var(--ink); }
+  .btn-adr:hover { background: #fff; border-color: #fff; }
+  .btn-line { background: transparent; color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- header ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(245,248,250,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; gap: 36px; height: 72px; }
+  .logo { font-stretch: 125%; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -0.01em; }
+  .nav { display: flex; gap: 28px; margin-right: auto; list-style: none; }
+  .nav a { text-decoration: none; font-weight: 500; color: var(--muted); }
+  .nav a:hover { color: var(--ink); }
+  .bar .phone { font-weight: 650; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .burger { display: none; margin-left: auto; font: inherit; font-weight: 600; background: none; border: 2px solid var(--ink); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+
+  /* ---------- hero: headline + datasheet chooser ---------- */
+  .hero { padding: 72px 0 96px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 64px; align-items: start; }
+  .hero h1 { font-size: clamp(48px, 6.4vw, 92px); margin-bottom: 28px; }
+  .hero .lede { font-size: 20px; color: var(--muted); max-width: 34ch; margin-bottom: 36px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 40px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .facts dt { font-size: 14px; color: var(--muted); }
+  .facts dd { font-stretch: 75%; font-weight: 700; font-size: 34px; font-variant-numeric: tabular-nums; order: -1; }
+  .facts div { display: flex; flex-direction: column; }
+
+  .sheet { background: #fff; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 0 var(--rule), 0 24px 48px -28px rgba(23,34,46,.35); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
+  .tab { font: inherit; font-weight: 600; font-size: 15px; padding: 16px 12px; background: var(--film); border: 0; border-right: 1px solid var(--rule);
+         color: var(--muted); cursor: pointer; text-align: left; }
+  .tab:last-child { border-right: 0; }
+  .tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: inset 0 3px 0 var(--drum); }
+  .panel { display: grid; grid-template-columns: 1fr; }
+  .panel[hidden] { display: none; }
+  .panel img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; background: var(--pellet); }
+  .panel-body { padding: 26px 28px 28px; }
+  .panel h3 { font-stretch: 112%; font-weight: 700; font-size: 24px; margin-bottom: 8px; }
+  .panel p { color: var(--muted); margin-bottom: 18px; max-width: 56ch; }
+  .spec { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 15px; }
+  .spec th, .spec td { text-align: left; padding: 9px 0; border-top: 1px solid var(--rule); }
+  .spec th { font-weight: 500; color: var(--muted); width: 45%; }
+  .spec td { font-stretch: 75%; font-weight: 650; font-size: 16px; }
+  .panel.enter .panel-body { animation: swap .35s ease; }
+  @keyframes swap { from { opacity: 0; transform: translateY(6px); } }
+
+  /* one page-load moment: headline and sheet arrive together */
+  .load-1, .load-2 { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .load-2 { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  /* ---------- about ---------- */
+  .about { padding: 112px 0; background: #fff; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .about-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
+  .about figure img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; background: var(--pellet); }
+  .about figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .values { list-style: none; margin-top: 32px; display: grid; gap: 0; }
+  .values li { padding: 16px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
+  .values strong { font-weight: 650; }
+  .values span { color: var(--muted); }
+
+  /* ---------- process: a real sequence, so it is numbered ---------- */
+  .process { padding: 112px 0; }
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border-top: 2px solid var(--ink); }
+  .steps li { counter-increment: s; padding: 24px 28px 0 0; }
+  .steps li::before { content: counter(s); display: block; font-stretch: 125%; font-weight: 750; font-size: 44px; line-height: 1; color: var(--drum); margin-bottom: 16px; }
+  .steps h3 { font-size: 19px; font-weight: 650; margin-bottom: 6px; }
+  .steps p { color: var(--muted); font-size: 16px; }
+
+  /* ---------- partners ---------- */
+  .partners { padding: 0 0 112px; }
+  .logos { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); margin-top: 36px; }
+  .logos span { display: grid; place-content: center; height: 110px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+                font-stretch: 125%; font-weight: 700; color: #A7B4BF; }
+
+  /* ---------- contact ---------- */
+  .contact { background: var(--ink); color: #fff; padding: 112px 0; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  .contact .prose { color: #AFBCC8; }
+  .contact dl { margin-top: 36px; display: grid; gap: 18px; }
+  .contact dt { font-size: 14px; color: #AFBCC8; }
+  .contact dd { font-size: 22px; font-weight: 600; }
+  .contact dd a { text-decoration: none; }
+  .contact dd a:hover { text-decoration: underline; }
+  form { display: grid; gap: 16px; align-content: start; }
+  label { display: grid; gap: 6px; font-size: 14px; color: #AFBCC8; }
+  input, select, textarea { font: inherit; font-size: 17px; color: #fff; background: #223142; border: 1px solid #36485B; border-radius: 4px; padding: 13px 14px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--adr); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sent { font-size: 20px; }
+
+  footer { background: var(--ink); color: #8A99A8; border-top: 1px solid #2A3A4B; padding: 28px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .call { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 960px) {
+    .wrap { padding: 0 20px; }
+    .nav, .bar .phone, .bar .btn { display: none; }
+    .burger { display: block; }
+    .nav.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 72px; left: 0; right: 0;
+                background: var(--film); border-bottom: 1px solid var(--rule); padding: 8px 20px 16px; }
+    .nav.open a { display: block; padding: 12px 0; font-size: 18px; color: var(--ink); border-bottom: 1px solid var(--rule); }
+    .hero { padding: 40px 0 64px; }
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero .lede { font-size: 18px; }
+    .facts { grid-template-columns: repeat(3, 1fr); gap: 0 16px; margin-top: 36px; }
+    .facts dd { font-size: 28px; }
+    .tab { font-size: 14px; padding: 14px 10px; }
+    .panel-body { padding: 22px 20px 24px; }
+    .about, .process, .contact { padding: 72px 0; }
+    .partners { padding-bottom: 72px; }
+    .values li { grid-template-columns: 1fr; gap: 2px; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .logos { grid-template-columns: repeat(3, 1fr); }
+    .logos span { height: 84px; }
+    .row { grid-template-columns: 1fr; }
+    .call { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; text-align: center; box-shadow: 0 8px 24px rgba(23,34,46,.3); }
+    footer { padding-bottom: 92px; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero-cta .btn { flex: 1 1 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#" class="logo">Назва</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Меню</button>
+    <ul class="nav" id="nav">
+      <li><a href="#products">Продукція</a></li>
+      <li><a href="#about">Про компанію</a></li>
+      <li><a href="#process">Як ми працюємо</a></li>
+      <li><a href="#contact">Контакти</a></li>
+    </ul>
+    <a class="phone" href="tel:+380000000000">+38 (000) 000-00-00</a>
+    <a class="btn" href="#contact">Запитати ціну</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="products">
+  <div class="wrap hero-grid">
+    <div class="load-1">
+      <h1 class="display">Назва компанії</h1>
+      <p class="lede">[Що компанія постачає і кому: одне речення, до 20 слів.]</p>
+      <div class="hero-cta">
+        <a class="btn btn-adr" href="#contact">Запитати ціну</a>
+        <a class="btn btn-line" href="tel:+380000000000">Зателефонувати</a>
+      </div>
+      <dl class="facts">
+        <div><dt>[показник 1]</dt><dd>00</dd></div>
+        <div><dt>[показник 2]</dt><dd>000</dd></div>
+        <div><dt>[показник 3]</dt><dd>0 000</dd></div>
+      </dl>
+    </div>
+
+    <div class="sheet load-2">
+      <div class="tabs" role="tablist" aria-label="Напрями продукції">
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Напрям 1</button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Напрям 2</button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Напрям 3</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=75" alt="Напрям 1">
+        <div class="panel-body">
+          <h3>Напрям 1</h3>
+          <p>[Опис напряму: що це, для яких виробництв, у якій фасовці.]</p>
+          <table class="spec">
+            <tr><th>[Характеристика]</th><td>[значення]</td></tr>
+            <tr><th>[Характеристика]</th><td>[значення]</td></tr>
+            <tr><th>Мінімальна партія</th><td>[значення]</td></tr>
+          </table>
+          <a class="btn" href="#contact" data-topic="Напрям 1">Запитати ціну на напрям 1</a>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200&q=75" alt="Напрям 2" loading="lazy">
+        <div class="panel-body">
+          <h3>Напрям 2</h3>
+          <p>[Опис напряму: що це, для яких виробництв, у якій фасовці.]</p>
+          <table class="spec">
+            <tr><th>[Характеристика]</th><td>[значення]</td></tr>
+            <tr><th>[Характеристика]</th><td>[значення]</td></tr>
+            <tr><th>Мінімальна партія</th><td>[значення]</td></tr>
+          </table>
+          <a class="btn" href="#contact" data-topic="Напрям 2">Запитати ціну на напрям 2</a>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=75" alt="Напрям 3" loading="lazy">
+        <div class="panel-body">
+          <h3>Напрям 3</h3>
+          <p>[Опис напряму: що це, для яких виробництв, у якій фасовці.]</p>
+          <table class="spec">
+            <tr><th>[Характеристика]</th><td>[значення]</td></tr>
+            <tr><th>[Характеристика]</th><td>[значення]</td></tr>
+            <tr><th>Мінімальна партія</th><td>[значення]</td></tr>
+          </table>
+          <a class="btn" href="#contact" data-topic="Напрям 3">Запитати ціну на напрям 3</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1200&q=75" alt="Склад компанії" loading="lazy">
+      <figcaption>[Підпис до фото, наприклад: склад у місті, площа]</figcaption>
+    </figure>
+    <div>
+      <h2>Про компанію</h2>
+      <p class="prose">[Рік заснування і як компанія розвивалась.]</p>
+      <p class="prose">[Чим компанія відрізняється: досвід, принципи, підхід до роботи.]</p>
+      <ul class="values">
+        <li><strong>[Перевага 1]</strong><span>[Пояснення одним реченням.]</span></li>
+        <li><strong>[Перевага 2]</strong><span>[Пояснення одним реченням.]</span></li>
+        <li><strong>[Перевага 3]</strong><span>[Пояснення одним реченням.]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <h2>Як ми працюємо</h2>
+    <p class="prose">[Скільки часу від заявки до відвантаження.]</p>
+    <ol class="steps">
+      <li><h3>Заявка</h3><p>Ви надсилаєте запит із потрібною продукцією та обсягом.</p></li>
+      <li><h3>Пропозиція</h3><p>[За який час ви готуєте ціну й умови.]</p></li>
+      <li><h3>Договір і оплата</h3><p>[Умови оплати, відстрочка.]</p></li>
+      <li><h3>Доставка</h3><p>[Як і куди доставляєте.]</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="wrap">
+    <h2>Партнери</h2>
+    <p class="prose">[З якими виробниками ви працюєте.]</p>
+    <div class="logos" aria-label="Логотипи партнерів">
+      <span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Запитати ціну</h2>
+      <p class="prose">Опишіть, що потрібно і в якому обсязі. [За який час відповідаєте.]</p>
+      <dl>
+        <div><dt>Телефон</dt><dd><a href="tel:+380000000000">+38 (000) 000-00-00</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:email@example.com">email@example.com</a></dd></div>
+        <div><dt>Адреса</dt><dd>[Адреса]</dd></div>
+        <div><dt>Графік</dt><dd>[Графік роботи]</dd></div>
+      </dl>
+    </div>
+    <!-- shortcut: форма лише показує підтвердження, нікуди не відправляє; підключіть бекенд або Formspree -->
+    <form id="form">
+      <div class="row">
+        <label>Ім'я<input name="name" required autocomplete="name"></label>
+        <label>Телефон<input name="phone" type="tel" required autocomplete="tel"></label>
+      </div>
+      <label>Компанія<input name="company" autocomplete="organization"></label>
+      <label>Напрям
+        <select name="topic" id="topic">
+          <option>Напрям 1</option><option>Напрям 2</option><option>Напрям 3</option><option>Інше</option>
+        </select>
+      </label>
+      <label>Що потрібно і в якому обсязі<textarea name="msg" rows="4"></textarea></label>
+      <div><button class="btn btn-adr">Надіслати запит</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Назва компанії</span><span>[Короткий опис компанії]</span></div>
+</footer>
+
+<a class="btn btn-adr call" href="tel:+380000000000">Зателефонувати</a>
+
+<script>
+  // mobile menu
+  const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  const setNav = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.onclick = () => setNav(!nav.classList.contains('open'));
+  nav.onclick = e => e.target.tagName === 'A' && setNav(false);
+
+  // tabs (ARIA tabs pattern, arrow keys move between tabs)
+  const tabs = [...document.querySelectorAll('.tab')];
+  const select = t => tabs.forEach(x => {
+    const on = x === t, panel = document.getElementById(x.getAttribute('aria-controls'));
+    x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+    panel.hidden = !on;
+    if (on) { panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
+  });
+  tabs.forEach((t, i) => {
+    t.onclick = () => select(t);
+    t.onkeydown = e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+    };
+  });
+
+  // "price for this line" buttons preselect the form topic
+  document.querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('topic').value = b.dataset.topic;
+  }));
+
+  document.getElementById('form').onsubmit = e => {
+    e.preventDefault();
+    e.target.innerHTML = '<p class="sent">Запит надіслано. Ми зв\'яжемося з вами.</p>';
+  };
+</script>
+</body>
+</html>

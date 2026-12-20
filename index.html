@@ -184,7 +184,9 @@
     .call { display: flex; position: fixed; left: 16px; right: 80px; bottom: 16px; z-index: 40; justify-content: center;
             background: var(--warm); color: #fff; box-shadow: var(--shadow); }
     .to-top { right: 16px; bottom: 16px; }
-    footer { padding-bottom: 90px; }
+    footer { padding-bottom: 84px; }
+    /* на телефоні футер короткий: контакти вже є в шапці й на кнопці дзвінка */
+    .foot > div + div { display: none; }
     .banner { height: 38vh; min-height: 260px; }
     .page .banner + .wrap .card { margin-top: -60px; }
     .prod-grid { grid-template-columns: 1fr; margin-top: -60px; }
